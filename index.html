@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#07090f">
+<title>CWC Draft</title>
+<style>
+:root{
+--bg:#07090f;--bg2:#0d1117;--bg3:#141922;--card:#171f30;--card2:#1d2640;--card3:#222e4a;
+--b1:#222d46;--b2:#2d3d5c;--b3:#3a4f72;
+--t1:#dde4f5;--t2:#8696b8;--t3:#4d5f80;
+--acc:#e8c547;--acc2:#f5d86a;--acc3:#c9a830;
+--adim:rgba(232,197,71,.13);--adim2:rgba(232,197,71,.06);
+--grn:#22c55e;--grndim:rgba(34,197,94,.14);
+--red:#ef4444;--reddim:rgba(239,68,68,.14);
+--blu:#3b82f6;--bludim:rgba(59,130,246,.14);
+--r:12px;--rs:8px;--rx:5px;
+--sh:0 4px 24px rgba(0,0,0,.55);--tr:.17s ease;--ff:'Inter',system-ui,sans-serif}
+[data-theme=light]{
+--bg:#edf0f8;--bg2:#e2e6f2;--bg3:#d6dbed;--card:#fff;--card2:#f4f6ff;--card3:#eaedfc;
+--b1:#ced4e8;--b2:#bcc4dc;--b3:#a8b4cc;
+--t1:#1a2040;--t2:#4a5670;--t3:#8090b0;
+--acc:#c9a820;--acc2:#b89215;--acc3:#daba2a;
+--adim:rgba(201,168,32,.12);--adim2:rgba(201,168,32,.05);
+--sh:0 4px 24px rgba(0,0,0,.1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;height:100%}
+body{font-family:var(--ff);background:var(--bg);color:var(--t1);min-height:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+button{cursor:pointer;font-family:var(--ff);border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.screen{display:none;flex:1;flex-direction:column;animation:fadeUp .22s ease}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* Header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;border-bottom:1px solid var(--b1);background:var(--bg2);position:sticky;top:0;z-index:60;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;letter-spacing:-.4px}
+.logo-ball{width:22px;height:22px;background:conic-gradient(from 200deg,#e8c547,#c9960a 40%,#e8c547);border-radius:50%;box-shadow:0 0 12px rgba(232,197,71,.4);flex-shrink:0}
+.hdr-r{display:flex;gap:5px}
+.ib{width:34px;height:34px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;color:var(--t2);background:var(--card);border:1px solid var(--b1);transition:var(--tr)}
+.ib:hover,.ib:active{background:var(--card2);color:var(--t1)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:var(--rs);font-weight:600;font-size:.875rem;transition:var(--tr);border:1.5px solid transparent;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn-p{background:var(--acc);color:#080600;border-color:var(--acc)}.btn-p:hover,.btn-p:active{background:var(--acc2)}
+.btn-s{background:var(--card);border-color:var(--b1);color:var(--t1)}.btn-s:hover,.btn-s:active{background:var(--card2)}
+.btn-g{background:transparent;color:var(--t2)}.btn-g:hover,.btn-g:active{background:var(--card);color:var(--t1)}
+.btn-d{background:var(--reddim);border-color:rgba(239,68,68,.3);color:var(--red)}
+.btn-sm{padding:6px 11px;font-size:.78rem;border-radius:var(--rx)}
+.btn-lg{padding:13px 22px;font-size:.95rem;border-radius:var(--r)}
+.btn-bl{width:100%}
+.btn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+/* Home */
+.home-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;gap:24px;background:radial-gradient(ellipse 80% 50% at 50% 0,rgba(232,197,71,.07),transparent)}
+.hero-ball{width:84px;height:84px;background:radial-gradient(circle at 33% 33%,#f5d86a 0%,#c9960a 55%,#8a6400 100%);border-radius:50%;margin:0 auto;box-shadow:0 0 60px rgba(232,197,71,.28),0 12px 40px rgba(0,0,0,.5);animation:float 3.5s ease-in-out infinite;position:relative}
+.hero-ball::after{content:'';position:absolute;top:12%;left:52%;width:36%;height:76%;border-left:1.5px solid rgba(255,255,255,.18);border-radius:50%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hero-t{font-size:2.5rem;font-weight:900;letter-spacing:-1.5px;background:linear-gradient(150deg,var(--acc2) 0%,var(--t1) 65%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.05;margin-top:14px}
+.hero-sub{color:var(--t2);font-size:.86rem;line-height:1.6;max-width:270px;margin:0 auto}
+.home-btns{display:flex;flex-direction:column;gap:9px;width:100%;max-width:250px}
+.h-stat-row{display:flex;gap:28px;justify-content:center}
+.h-stat{display:flex;flex-direction:column;align-items:center;gap:2px}
+.h-stat strong{font-size:1.35rem;font-weight:900;color:var(--acc)}
+.h-stat span{font-size:.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:.6px}
+/* Choice screens */
+.choice-wrap{flex:1;overflow-y:auto;padding:16px 14px;-webkit-overflow-scrolling:touch}
+.cw-inner{max-width:480px;margin:0 auto}
+.choice-wrap h2{font-size:1.2rem;font-weight:800;margin-bottom:3px}
+.choice-wrap .sub{color:var(--t2);font-size:.83rem;margin-bottom:18px}
+.cc-list{display:flex;flex-direction:column;gap:9px}
+.cc{display:flex;align-items:flex-start;gap:13px;padding:15px;background:var(--card);border:2px solid var(--b1);border-radius:var(--r);cursor:pointer;transition:var(--tr);position:relative;overflow:hidden}
+.cc:hover,.cc:active{border-color:var(--b3);background:var(--card2)}
+.cc.sel{border-color:var(--acc);background:var(--adim)}
+.cc-ico{font-size:1.75rem;width:44px;text-align:center;flex-shrink:0;line-height:1}
+.cc-body h3{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.cc-body p{font-size:.78rem;color:var(--t2);line-height:1.55}
+.cc-badge{position:absolute;top:10px;right:10px;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--bg3);color:var(--t3);border:1px solid var(--b1)}
+/* Utilities */
+.back{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--t2);cursor:pointer;padding:8px 0;margin-bottom:12px;transition:var(--tr)}
+.back:hover{color:var(--t1)}
+.sl{font-size:.68rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px}
+.hidden{display:none!important}
+.dim{color:var(--t2)}.dimmer{color:var(--t3)}.acc{color:var(--acc)}.grn{color:var(--grn)}.red{color:var(--red)}
+.xs{font-size:.7rem}.sm{font-size:.8rem}.bold{font-weight:700}
+.flex{display:flex}.ic{align-items:center}.jb{justify-content:space-between}
+.mt2{margin-top:8px}.mt3{margin-top:12px}.mb2{margin-bottom:8px}
+::-webkit-scrollbar{width:3px;height:3px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+/* Draft */
+#s-draft{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.draft-wrap{padding:10px 12px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:9px}
+/* XI Slots */
+.xi-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}
+.xslot{aspect-ratio:1;border-radius:4px;border:1.5px dashed var(--b2);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer;transition:var(--tr);-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-size:.42rem;color:var(--t3);text-align:center}
+.xslot .sn{position:absolute;top:2px;left:3px;font-size:.48rem;color:var(--t3);line-height:1}
+.xslot.filled{border-style:solid}
+.xslot.selected{box-shadow:0 0 0 2px var(--acc)!important;border-color:var(--acc)!important}
+.xslot.target{border-color:var(--grn)!important;border-style:dashed!important;animation:tpulse .7s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:1}50%{opacity:.5}}
+.xslot.needs-wk{border-color:rgba(232,197,71,.5);animation:wkpulse 1.5s ease-in-out infinite}
+@keyframes wkpulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(232,197,71,.18)}}
+/* Strength Panel */
+.str-panel{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);padding:11px 13px}
+.str-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.str-ovr{display:flex;align-items:baseline;gap:5px}
+.str-ovr .val{font-size:1.6rem;font-weight:900;color:var(--acc);line-height:1}
+.str-ovr .lbl{font-size:.65rem;color:var(--t3);text-transform:uppercase;letter-spacing:.5px}
+.str-grade{font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:20px}
+.str-bars{display:flex;flex-direction:column;gap:6px}
+.str-bar{display:flex;align-items:center;gap:7px}
+.str-bar-lbl{font-size:.7rem;color:var(--t2);width:50px;flex-shrink:0}
+.str-bar-track{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.str-bar-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.sbat{background:linear-gradient(90deg,var(--acc3),var(--acc2))}
+.sbowl{background:linear-gradient(90deg,#0a5c3a,var(--grn))}
+.str-bar-num{font-size:.7rem;font-weight:700;width:30px;text-align:right;flex-shrink:0}
+.str-warn{display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 9px;background:var(--reddim);border:1px solid rgba(239,68,68,.2);border-radius:6px;font-size:.7rem;color:var(--red)}
+/* Spin Box */
+.spin-box{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.spin-display{padding:14px 16px;text-align:center;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.spin-idle{color:var(--t3);font-size:.85rem}
+.spin-idle .ii{font-size:2rem;display:block;margin-bottom:6px}
+.spin-reel-wrap{width:100%;height:44px;overflow:hidden;position:relative}
+.spin-reel-wrap::before,.spin-reel-wrap::after{content:'';position:absolute;left:0;right:0;height:12px;z-index:1;pointer-events:none}
+.spin-reel-wrap::before{top:0;background:linear-gradient(to bottom,var(--card),transparent)}
+.spin-reel-wrap::after{bottom:0;background:linear-gradient(to top,var(--card),transparent)}
+.spin-reel{transition:transform .12s linear}
+.spin-reel.settling{transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.reel-item{height:44px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:.88rem}
+.reel-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.team-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--rs);border:2px solid;font-weight:700;font-size:.86rem;animation:chipPop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chipPop{from{opacity:0;transform:scale(.8) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.wcy{font-size:.7rem;font-weight:500;opacity:.65}
+.spin-sub{font-size:.7rem;color:var(--t3);margin-top:4px}
+.spin-controls{display:flex;align-items:center;gap:8px;padding:10px 13px;border-top:1px solid var(--b1);flex-wrap:wrap;justify-content:center}
+.rpips{display:flex;gap:4px}
+.rpip{width:7px;height:7px;border-radius:50%;background:var(--b2);transition:var(--tr)}
+.rpip.on{background:var(--acc)}
+.rdiff{font-size:.66rem;color:var(--t3)}
+/* Player list */
+.plist-box{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.plist-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--b1);flex-wrap:wrap;gap:4px}
+.fpills{display:flex;gap:2px;background:var(--bg3);padding:2px;border-radius:5px;flex-shrink:0}
+.fp{padding:3px 7px;border-radius:3px;font-size:.7rem;font-weight:600;color:var(--t2);cursor:pointer;transition:var(--tr)}
+.fp.on{background:var(--card);color:var(--t1)}
+/* Sort buttons — text-based, clear */
+.sort-row{display:flex;gap:3px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.srt{padding:3px 7px;border-radius:3px;font-size:.68rem;font-weight:600;color:var(--t3);cursor:pointer;border:1px solid transparent;transition:var(--tr);white-space:nowrap}
+.srt:hover{color:var(--t2);background:var(--bg3)}
+.srt.on{color:var(--acc);border-color:rgba(232,197,71,.3);background:var(--adim)}
+.plist-cnt{font-size:.68rem;color:var(--t3);width:100%;text-align:right;padding:0 2px}
+.plist-scroll{max-height:220px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.prow{display:flex;align-items:center;gap:7px;padding:8px 10px;border-bottom:1px solid var(--b1);cursor:pointer;transition:var(--tr);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.prow:last-child{border-bottom:none}
+.prow:hover,.prow:active{background:var(--bg3)}
+.prow.picked{opacity:.28;pointer-events:none}
+.role-ico{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pname{flex:1;font-size:.82rem;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname small{display:block;font-size:.63rem;color:var(--t3);font-weight:400}
+.rchip{font-size:.67rem;font-weight:700;padding:2px 6px;border-radius:3px;min-width:36px;text-align:center;flex-shrink:0}
+.blind-nd{font-size:.7rem;color:var(--t3)}
+.draft-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pick-ctr{font-size:.75rem;color:var(--t2)}
+/* SAP (Slot Action Panel) */
+.sap-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none;-webkit-tap-highlight-color:transparent}
+.sap-overlay.open{display:block}
+.sap{position:fixed;bottom:0;left:0;right:0;background:var(--card2);border-top:1px solid var(--b2);padding:16px 16px 20px;z-index:80;transform:translateY(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.sap.open{transform:translateY(0)}
+.sap-handle{width:36px;height:4px;background:var(--b2);border-radius:2px;margin:0 auto 14px}
+.sap-pname{font-weight:700;font-size:.95rem}
+.sap-info{font-size:.75rem;color:var(--t2);margin-top:3px;margin-bottom:12px}
+.sap-btns{display:flex;gap:8px;flex-wrap:wrap}
+/* Tournament */
+#s-tour{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tour-wrap{padding:10px 12px;max-width:560px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+.phase-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.phase-hdr h2{font-size:1rem;font-weight:800}
+.phase-pill{padding:3px 11px;border-radius:20px;font-size:.7rem;font-weight:700;background:var(--adim);color:var(--acc);border:1px solid rgba(232,197,71,.2)}
+/* Standings */
+.std-box{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.std-hdr{display:grid;grid-template-columns:22px 1fr 22px 22px 46px 36px;gap:3px;padding:5px 9px;background:var(--bg3);border-bottom:1px solid var(--b1);font-size:.62rem;color:var(--t3);font-weight:700;text-transform:uppercase}
+.std-row{display:grid;grid-template-columns:22px 1fr 22px 22px 46px 36px;gap:3px;align-items:center;padding:5px 9px;border-bottom:1px solid var(--b1);font-size:.74rem;transition:var(--tr)}
+.std-row:last-child{border-bottom:none}
+.std-row.me{background:var(--adim)}
+.std-row.q{background:var(--grndim)}
+.std-row.q .std-pos{color:var(--grn)}
+.std-pos{text-align:center;color:var(--t3);font-size:.66rem;font-weight:700}
+.std-name{font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.std-pts{font-weight:700;text-align:right;color:var(--acc)}
+.std-nrr{text-align:right;color:var(--t3);font-size:.63rem}
+.std-wl{text-align:right;font-size:.66rem;color:var(--t2)}
+/* Match filter tabs */
+.m-tabs{display:flex;background:var(--bg3);border-radius:var(--rs);padding:3px;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.mtab{padding:5px 10px;border-radius:5px;font-size:.72rem;font-weight:600;color:var(--t2);cursor:pointer;transition:var(--tr);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.mtab.on{background:var(--card);color:var(--t1)}
+/* Match cards */
+.match-list{display:flex;flex-direction:column;gap:6px}
+.mcard{background:var(--card);border:1px solid var(--b1);border-radius:var(--rs);padding:10px 11px;animation:fadeUp .18s ease}
+.mcard.me{border-color:rgba(232,197,71,.22);background:var(--adim2)}
+.mcard-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.mlbl{font-size:.62rem;color:var(--t3);font-weight:600;text-transform:uppercase}
+.motm-lbl{font-size:.62rem;background:var(--adim);color:var(--acc);padding:2px 6px;border-radius:3px;max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mteams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.mteam{display:flex;flex-direction:column;gap:2px}
+.mteam.r{text-align:right;align-items:flex-end}
+.mteam-name{font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:115px}
+.mteam-name.win{color:var(--grn)}.mteam-name.lose{color:var(--t3)}
+.mteam-score{font-size:.82rem;font-weight:700}
+.mteam-score.lose{color:var(--t2)}
+.mvsep{font-size:.62rem;color:var(--t3)}
+.mresult{font-size:.66rem;color:var(--t2);text-align:center;margin-top:6px;padding-top:5px;border-top:1px solid var(--b1)}
+/* Tour stats */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.scard{background:var(--card);border:1px solid var(--b1);border-radius:var(--rs);padding:9px 11px}
+.scard h4{font-size:.63rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.srow{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid var(--b1);font-size:.73rem}
+.srow:last-child{border-bottom:none}
+.srow-n{flex:1;color:var(--t2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow-v{font-weight:700;color:var(--t1);flex-shrink:0}
+.tour-controls{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+/* Results */
+#s-results{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.res-wrap{padding:12px;max-width:520px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:10px}
+.res-banner{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);padding:22px 18px;text-align:center;position:relative;overflow:hidden}
+.res-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(232,197,71,.1),transparent 65%);pointer-events:none}
+.res-trophy{font-size:3.8rem;line-height:1;margin-bottom:8px}
+.res-title{font-size:1.3rem;font-weight:900;letter-spacing:-.5px;margin-bottom:5px}
+.res-sub{font-size:.82rem;color:var(--t2);line-height:1.5}
+.res-oc{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:20px;font-size:.76rem;font-weight:700;border:1.5px solid}
+.oc-won{color:var(--grn);border-color:var(--grn);background:var(--grndim)}
+.oc-fin{color:var(--acc);border-color:var(--acc);background:var(--adim)}
+.oc-semi{color:var(--blu);border-color:var(--blu);background:var(--bludim)}
+.oc-grp{color:var(--t2);border-color:var(--b2);background:var(--bg3)}
+.xi-final{background:var(--card);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.xfrow{display:flex;align-items:center;gap:7px;padding:7px 11px;border-bottom:1px solid var(--b1);font-size:.8rem}
+.xfrow:last-child{border-bottom:none}
+.xf-pos{width:15px;color:var(--t3);font-size:.67rem;font-weight:700;text-align:center;flex-shrink:0}
+.xf-name{flex:1;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xf-tag{font-size:.6rem;padding:1px 4px;border-radius:3px;flex-shrink:0}
+.xf-rat{font-size:.63rem;color:var(--t3);flex-shrink:0}
+.xf-src{font-size:.65rem;color:var(--t3);text-align:right;flex-shrink:0;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+/* Stats */
+#s-stats{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.stat-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.sum-card{background:var(--card);border:1px solid var(--b1);border-radius:var(--rs);padding:10px;text-align:center}
+.sum-v{font-size:1.45rem;font-weight:900;color:var(--acc)}
+.sum-l{font-size:.66rem;color:var(--t2);margin-top:2px}
+.hist-list{display:flex;flex-direction:column;gap:6px}
+.hcard{display:flex;align-items:center;gap:9px;padding:10px 11px;background:var(--card);border:1px solid var(--b1);border-radius:var(--rs);transition:var(--tr)}
+.hcard:active{background:var(--card2)}
+.hcard-ico{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.hi-won{background:var(--grndim)}.hi-fin{background:var(--adim)}.hi-grp{background:var(--bg3)}
+.hcard-body{flex:1;min-width:0}
+.hcard-body h4{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard-body p{font-size:.68rem;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard-date{font-size:.65rem;color:var(--t3);flex-shrink:0}
+/* Modal (bottom sheet) */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:200;backdrop-filter:blur(4px);padding-bottom:env(safe-area-inset-bottom)}
+.modal-bg.open{display:flex;animation:fadeUp .2s ease}
+.modal{background:var(--card2);border:1px solid var(--b2);border-radius:var(--r) var(--r) 0 0;padding:18px 16px 22px;width:100%;max-width:520px;max-height:85vh;overflow-y:auto}
+.modal-handle{width:36px;height:4px;background:var(--b2);border-radius:2px;margin:0 auto 14px}
+.modal h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.modal p{font-size:.82rem;color:var(--t2);line-height:1.6;margin-bottom:14px}
+.modal-actions{display:flex;gap:7px;justify-content:flex-end}
+/* Position picker */
+.pos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.pos-btn{padding:10px 4px;border-radius:var(--rs);background:var(--card);border:2px solid var(--b1);cursor:pointer;transition:var(--tr);text-align:center;touch-action:manipulation}
+.pos-btn:hover,.pos-btn:active{border-color:var(--acc);background:var(--adim)}
+.pos-btn.occ{background:var(--card3);border-color:var(--b2)}
+.pos-btn.occ:hover{border-color:rgba(239,68,68,.5)}
+.pos-btn .pn{font-size:.72rem;font-weight:800;color:var(--t1)}
+.pos-btn .pp{font-size:.58rem;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pos-btn.occ .pp{color:var(--acc)}
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--card2);border:1px solid var(--b1);border-radius:var(--rs);padding:9px 18px;font-size:.8rem;font-weight:500;z-index:300;transition:all .26s ease;opacity:0;white-space:nowrap;box-shadow:var(--sh);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{border-color:var(--grn);color:var(--grn)}
+.toast.warn{border-color:var(--acc);color:var(--acc)}
+.toast.err{border-color:var(--red);color:var(--red)}
+.loader{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--t2)}
+.spinner{width:32px;height:32px;border:3px solid var(--b2);border-top-color:var(--acc);border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="hdr">
+  <div class="logo"><div class="logo-ball"></div>CWC Draft</div>
+  <div class="hdr-r">
+    <button class="ib" id="b-theme"><svg id="ti-dk" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><svg id="ti-lt" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <button class="ib" id="b-home"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+  </div>
+</header>
+<div id="s-home" class="screen">
+  <div class="home-wrap">
+    <div><div class="hero-ball"></div><div class="hero-t">CWC Draft</div><div class="hero-sub mt2">Draft your ultimate World Cup XI from 13 editions &amp; simulate the tournament</div></div>
+    <div class="home-btns">
+      <button class="btn btn-p btn-lg btn-bl" id="h-new">▶&nbsp; New Game</button>
+      <button class="btn btn-s btn-lg btn-bl hidden" id="h-cont">↺&nbsp; Continue Draft</button>
+      <button class="btn btn-g btn-lg btn-bl" id="h-hist">📊&nbsp; My Stats</button>
+    </div>
+    <div class="h-stat-row hidden" id="h-stats">
+      <div class="h-stat"><strong id="hs-g">0</strong><span>Games</span></div>
+      <div class="h-stat"><strong id="hs-w">0</strong><span>Wins</span></div>
+      <div class="h-stat"><strong id="hs-r">0%</strong><span>Win Rate</span></div>
+    </div>
+  </div>
+</div>
+<div id="s-mode" class="screen">
+  <div class="choice-wrap"><div class="cw-inner">
+    <div class="back" id="bk-mode">← Back</div>
+    <h2>Choose Mode</h2><p class="sub">How should player ratings work?</p>
+    <div class="cc-list">
+      <div class="cc" data-m="prime"><div class="cc-ico">⚡</div><div class="cc-body"><h3>Prime Mode</h3><p>Ratings at each player's absolute career peak — 1999 Tendulkar, 1987 Imran Khan, 2005 McGrath at their very best.</p></div></div>
+      <div class="cc" data-m="wc"><div class="cc-ico">🏆</div><div class="cc-body"><h3>World Cup Mode</h3><p>Ratings reflect actual form at that specific World Cup — includes players who were past their peak or still developing.</p></div></div>
+      <div class="cc" data-m="blind"><div class="cc-ico">🙈</div><div class="cc-body"><h3>Blind Mode</h3><p>No ratings shown. Pick purely on cricket knowledge — can you spot the legends without numbers?</p></div><div class="cc-badge">Expert</div></div>
+    </div>
+  </div></div>
+</div>
+<div id="s-diff" class="screen">
+  <div class="choice-wrap"><div class="cw-inner">
+    <div class="back" id="bk-diff">← Back</div>
+    <h2>Difficulty</h2><p class="sub">How many rerolls during the draft?</p>
+    <div class="cc-list">
+      <div class="cc" data-d="easy"><div class="cc-ico">🟢</div><div class="cc-body"><h3>Easy</h3><p>3 rerolls — not happy with a team? Spin again. Most forgiving for building a strong XI.</p></div><div class="cc-badge">3 Rerolls</div></div>
+      <div class="cc" data-d="normal"><div class="cc-ico">🟡</div><div class="cc-body"><h3>Normal</h3><p>1 reroll only. Use it wisely — you get one chance to try a different team.</p></div><div class="cc-badge">1 Reroll</div></div>
+      <div class="cc" data-d="hard"><div class="cc-ico">🔴</div><div class="cc-body"><h3>Hard</h3><p>No rerolls, ratings always hidden. Take exactly what you're dealt.</p></div><div class="cc-badge">0 Rerolls</div></div>
+    </div>
+  </div></div>
+</div>
+<div id="s-draft" class="screen">
+  <div class="draft-wrap">
+    <div>
+      <div class="flex ic jb mb2"><div class="sl" style="margin-bottom:0">YOUR XI</div><div class="xs dim">Pick <b class="acc" id="d-pn">1</b> of 11</div></div>
+      <div class="xi-grid" id="xi-slots"></div>
+    </div>
+    <div class="str-panel">
+      <div class="str-top">
+        <div class="str-ovr"><div class="val" id="str-val">—</div><div class="lbl">Overall</div></div>
+        <div class="str-grade dimmer" id="str-grade" style="background:var(--bg3);padding:3px 9px;border-radius:20px">Pick players</div>
+      </div>
+      <div class="str-bars">
+        <div class="str-bar"><span class="str-bar-lbl">Batting</span><div class="str-bar-track"><div class="str-bar-fill sbat" id="sb-bat" style="width:0"></div></div><span class="str-bar-num" id="sv-bat">—</span></div>
+        <div class="str-bar"><span class="str-bar-lbl">Bowling</span><div class="str-bar-track"><div class="str-bar-fill sbowl" id="sb-bowl" style="width:0"></div></div><span class="str-bar-num" id="sv-bowl">—</span></div>
+      </div>
+      <div style="margin-top:7px;padding:5px 8px;background:var(--bg3);border-radius:5px;font-size:.63rem;color:var(--t3);line-height:1.5">
+        📊 Score = avg of <b style="color:var(--acc)">best 7 batters</b> + avg of <b style="color:var(--grn)">best 5 bowlers</b> — picking all-rounders alone won't maximise either. Specialist batters &amp; bowlers outscore all-rounders in their discipline.
+      </div>
+      <div class="str-warn hidden" id="str-warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span id="str-warn-txt"></span></div>
+    </div>
+    <div class="spin-box">
+      <div class="spin-display" id="spin-display">
+        <div id="spin-idle" class="spin-idle"><span class="ii">🎰</span>Spin to get a random World Cup team</div>
+        <div id="spin-running" class="hidden"><div class="spin-reel-wrap"><div class="spin-reel" id="spin-reel"></div></div></div>
+        <div id="spin-result" class="hidden"><div class="team-chip" id="spin-chip"></div><div class="spin-sub" id="spin-sub"></div></div>
+      </div>
+      <div class="spin-controls">
+        <button class="btn btn-p" id="b-spin">🎰 Spin</button>
+        <button class="btn btn-s" id="b-reroll" disabled>↺ Reroll</button>
+        <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:3px">
+          <div class="rpips" id="rpips"></div>
+          <div class="rdiff" id="rdiff"></div>
+        </div>
+      </div>
+    </div>
+    <div class="plist-box">
+      <div class="plist-head">
+        <div class="fpills" id="fpills">
+          <div class="fp on" data-f="ALL">All</div>
+          <div class="fp" data-f="BAT">Bat</div>
+          <div class="fp" data-f="BOWL">Bowl</div>
+          <div class="fp" data-f="AR">AR</div>
+          <div class="fp" data-f="WK">WK</div>
+        </div>
+        <div class="sort-row" id="sort-row">
+          <div class="srt on" data-s="combo" title="Sort by combined batting + bowling rating">Total ↓</div>
+          <div class="srt" data-s="bat" title="Sort by batting rating, highest first">Batting ↓</div>
+          <div class="srt" data-s="bowl" title="Sort by bowling rating, highest first">Bowling ↓</div>
+          <div class="srt" data-s="name" title="Sort alphabetically by name">Name</div>
+        </div>
+        <div class="plist-cnt" id="p-cnt"></div>
+      </div>
+      <div class="plist-scroll" id="p-scroll"><div style="padding:16px;text-align:center;color:var(--t3);font-size:.82rem">Spin a team to see their squad</div></div>
+    </div>
+    <div class="draft-foot">
+      <div class="pick-ctr">Pick <b class="acc" id="d-pn2">1</b>/11 · <span class="dim xs">tap filled slot to move</span></div>
+      <button class="btn btn-p btn-sm" id="b-tour" disabled>Simulate →</button>
+    </div>
+  </div>
+</div>
+<div id="s-tour" class="screen">
+  <div class="tour-wrap">
+    <div class="phase-hdr"><h2 id="tour-title">Group Stage</h2><div class="phase-pill" id="tour-pill">Group Stage</div></div>
+    <div class="std-box" id="std-box"></div>
+    <div>
+      <div class="sl mb2" id="match-lbl">Matches</div>
+      <div class="m-tabs" id="m-tabs"></div>
+      <div class="match-list mt2" id="match-list"></div>
+    </div>
+    <div class="tour-controls">
+      <button class="btn btn-g btn-sm" id="b-prev" disabled>← Prev</button>
+      <button class="btn btn-p" id="b-next">Next Round →</button>
+      <button class="btn btn-s btn-sm" id="b-skip">Skip to End</button>
+    </div>
+    <div><div class="sl">Tournament Stats</div><div class="stat-grid" id="tour-stats"></div></div>
+  </div>
+</div>
+<div id="s-results" class="screen">
+  <div class="res-wrap">
+    <div class="res-banner" id="res-banner"></div>
+    <div><div class="sl">My XI</div><div class="xi-final" id="xi-final"></div></div>
+    <div><div class="sl">Tournament Stats</div><div class="stat-grid" id="res-stats"></div></div>
+    <div class="res-actions">
+      <button class="btn btn-s" id="b-share">🔗 Share</button>
+      <button class="btn btn-g btn-sm" id="b-hist-r">📊 History</button>
+      <button class="btn btn-p" id="b-again">Play Again</button>
+    </div>
+  </div>
+</div>
+<div id="s-stats" class="screen">
+  <div style="padding:14px;max-width:480px;margin:0 auto;width:100%;flex:1;overflow-y:auto">
+    <div class="back" id="bk-stats">← Back</div>
+    <h2 style="font-size:1.1rem;font-weight:800;margin-top:4px;margin-bottom:12px">My History</h2>
+    <div class="stat-sum" id="stat-sum"></div>
+    <div class="sl">Past Games</div>
+    <div class="hist-list" id="hist-list"></div>
+  </div>
+</div>
+<div id="s-load" class="screen active"><div class="loader"><div class="spinner"></div><p>Loading 1080 players…</p></div></div>
+</div>
+<!-- SAP -->
+<div class="sap-overlay" id="sap-ov"></div>
+<div class="sap" id="sap">
+  <div class="sap-handle"></div>
+  <div class="sap-pname" id="sap-name"></div>
+  <div class="sap-info" id="sap-info"></div>
+  <div class="sap-btns">
+    <button class="btn btn-s btn-sm" id="sap-move">↕ Change Position</button>
+    <button class="btn btn-g btn-sm" id="sap-close">Cancel</button>
+  </div>
+</div>
+<!-- Modal -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h3 id="modal-title"></h3>
+    <p id="modal-body"></p>
+    <div id="modal-pos" class="pos-grid hidden"></div>
+    <div class="modal-actions" id="modal-act">
+      <button class="btn btn-g btn-sm" id="modal-cancel">Cancel</button>
+      <button class="btn btn-d btn-sm hidden" id="modal-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ── SVG ICONS ─────────────────────────────────────────────────────── */
+const RICO={
+  BAT:`<svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><rect x="5" y=".5" width="2.8" height="8.5" rx="1.4"/><rect x="3.5" y="9.5" width="6" height="3" rx="1"/></svg>`,
+  BOWL:`<svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6.5" cy="6.5" r="5.5"/><path d="M6.5 1C8.8 2.8 8.8 10.2 6.5 12" stroke-width="1.1"/><path d="M6.5 1C4.2 2.8 4.2 10.2 6.5 12" stroke-width="1.1"/><line x1="3.5" y1="6.5" x2="9.5" y2="6.5"/></svg>`,
+  WK:`<svg width="13" height="13" viewBox="0 0 13 13" fill="currentColor"><path d="M2.5 4C1 5.2 1 9.5 2.5 10.8L5 10.8L5.5 4Z" opacity=".85"/><path d="M10.5 4C12 5.2 12 9.5 10.5 10.8L8 10.8L7.5 4Z" opacity=".85"/><rect x="4.5" y="10.8" width="4" height="1.7" rx=".7" opacity=".65"/></svg>`,
+  AR:`<svg width="14" height="13" viewBox="0 0 14 13" fill="currentColor"><rect x="1" y=".5" width="2.5" height="7.8" rx="1.25"/><rect x=".5" y="8.8" width="4" height="2.7" rx=".75" opacity=".8"/><circle cx="10" cy="5.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="7.5" y1="5.5" x2="12.5" y2="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 2.5C11.4 3.4 11.4 7.6 10 8.5" fill="none" stroke="currentColor" stroke-width=".9"/></svg>`
+};
+const RC={BAT:'#3b82f6',BOWL:'#22c55e',AR:'#a855f7',WK:'#e8c547'};
+const GRADES=[[880,'Legendary','#e8c547'],[820,'World Class','#22c55e'],[760,'Excellent','#3b82f6'],[700,'Strong','#6366f1'],[640,'Good','#f59e0b'],[580,'Average','#f97316'],[0,'Weak','#ef4444']];
+const ERA={1975:-42,1979:-36,1983:-30,1987:-22,1992:-12,1996:-5,1999:0,2003:8,2007:13,2011:16,2015:21,2019:28,2023:30};
+
+/* ── STATE ─────────────────────────────────────────────────────────── */
+let GD=null,TEAMS={},PLAYERS={},WCS={},SLOTS=[];
+const S={
+  screen:'load',mode:null,diff:null,rerolls:0,
+  // Fixed-position picks: Array(11) with nulls
+  picks:new Array(11).fill(null),
+  pickedIds:new Set(),
+  spin:null,filter:'ALL',sort:'combo',
+  tourData:null,phase:0,matchFilter:'mine',
+  sapSlot:-1,savedDraft:null
+};
+
+/* ── INIT ──────────────────────────────────────────────────────────── */
+async function init(){
+  try{
+    const r=await fetch('./game_data.json');
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    GD=await r.json();
+    TEAMS=GD.teams;
+    GD.players.forEach(p=>{PLAYERS[p.id]=p;});
+    GD.worldCups.forEach(wc=>{WCS[wc.year]=wc;wc.teams.forEach(tc=>SLOTS.push({tc,y:wc.year}));});
+    checkSavedDraft();refreshHomeStats();go('home');
+  }catch(e){
+    console.error(e);
+    qs('#s-load').innerHTML='<div class="loader"><p style="color:var(--red);text-align:center;max-width:280px;padding:20px">Cannot load game data.<br><br>Open with <b>VS Code Live Server</b><br>or run:<br><code>python3 -m http.server 8080</code></p></div>';
+  }
+}
+
+/* ── NAV / THEME ───────────────────────────────────────────────────── */
+function go(n){qsa('.screen').forEach(s=>s.classList.remove('active'));const el=qs('#s-'+n);if(el){el.classList.add('active');S.screen=n;}window.scrollTo(0,0);}
+(()=>{const t=localStorage.getItem('cwct')||'dark';applyTheme(t);})();
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);qs('#ti-dk').classList.toggle('hidden',t==='light');qs('#ti-lt').classList.toggle('hidden',t==='dark');localStorage.setItem('cwct',t);}
+qs('#b-theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+/* ── UTILS ─────────────────────────────────────────────────────────── */
+function qs(s,p=document){return p.querySelector(s);}
+function qsa(s,p=document){return[...p.querySelectorAll(s)];}
+function rc(r){return RC[r]||'#888';}
+function batClr(r){const t=Math.max(0,Math.min(1,(r-40)/880));return`rgb(${Math.round(250-t*130)},${Math.round(200-t*110)},${Math.round(70-t*60)})`;}
+function bowlClr(r){const t=Math.max(0,Math.min(1,(r-40)/880));return`rgb(${Math.round(170-t*160)},${Math.round(235-t*130)},${Math.round(190-t*150)})`;}
+function batBg(r){const t=Math.max(0,Math.min(1,(r-40)/880));return`rgba(180,130,0,${.07+t*.28})`;}
+function bowlBg(r){const t=Math.max(0,Math.min(1,(r-40)/880));return`rgba(10,80,50,${.07+t*.28})`;}
+function grade(v){for(const[min,lbl,clr] of GRADES) if(v>=min) return{lbl,clr};return{lbl:'?',clr:'#888'};}
+let _tt;
+function toast(msg,type=''){const el=qs('#toast');el.textContent=msg;el.className='toast show'+(type?' '+type:'');clearTimeout(_tt);_tt=setTimeout(()=>el.classList.remove('show'),2700);}
+
+/* ── RATING / SQUAD HELPERS ────────────────────────────────────────── */
+function getRatings(p,mode,yr){
+  if(mode==='prime') return{bat:p.peakBat,bowl:p.peakBowl};
+  const w=p.wc[String(yr)];
+  return w?{bat:w.bat,bowl:w.bowl}:{bat:p.peakBat,bowl:p.peakBowl};
+}
+function getSquad(tc,yr,mode){
+  const y=String(yr);
+  return GD.players.filter(p=>p.country===tc&&p.wc&&p.wc[y]!==undefined)
+    .map(p=>{const r=getRatings(p,mode||'wc',yr);return{...p,br:r.bat,wr:r.bowl};});
+}
+function sortSquad(sq,s){
+  if(s==='bat') return[...sq].sort((a,b)=>b.br-a.br);
+  if(s==='bowl') return[...sq].sort((a,b)=>b.wr-a.wr);
+  if(s==='name') return[...sq].sort((a,b)=>a.name.localeCompare(b.name));
+  return[...sq].sort((a,b)=>(b.br+b.wr)-(a.br+a.wr));
+}
+function filterSquad(sq,f){return f==='ALL'?sq:sq.filter(p=>p.role===f);}
+
+/* ── FIXED-POSITION STRENGTH ───────────────────────────────────────── */
+// Strength = top-7 bat avg + top-5 bowl avg (specialists rewarded)
+function calcStrength(picks){
+  const v=picks.filter(Boolean);
+  if(!v.length) return{bat:0,bowl:0,overall:0};
+  const topBat=[...v].sort((a,b)=>b.br-a.br).slice(0,7);
+  const bat=Math.round(topBat.reduce((s,p)=>s+p.br,0)/topBat.length);
+  const topBowl=[...v].sort((a,b)=>b.wr-a.wr).slice(0,5);
+  const bowl=Math.round(topBowl.reduce((s,p)=>s+p.wr,0)/Math.max(topBowl.length,1));
+  // Penalty: need at least 4 bowlers (BOWL/AR) to set a full bowling attack
+  const numBowlers=v.filter(p=>p.role==='BOWL'||p.role==='AR').length;
+  const bowlPenalty=numBowlers<4?Math.max(0,(4-numBowlers)*55):0;
+  const adjBowl=Math.max(0,bowl-bowlPenalty);
+  return{bat,bowl:Math.round(adjBowl),overall:Math.round(bat*.5+adjBowl*.5)};
+}
+
+function buildBestXI(tc,yr,mode){
+  const sq=[...getSquad(tc,yr,mode||'wc')].sort((a,b)=>(b.br+b.wr)-(a.br+a.wr));
+  if(!sq.length) return[];
+  let xi=[];
+  const wks=sq.filter(p=>p.role==='WK');
+  if(wks.length) xi.push(wks[0]);
+  const bowlers=sq.filter(p=>!xi.find(x=>x.id===p.id)&&(p.role==='BOWL'||p.role==='AR'));
+  bowlers.slice(0,4).forEach(p=>{if(xi.length<11)xi.push(p);});
+  const used=new Set(xi.map(p=>p.id));
+  sq.filter(p=>!used.has(p.id)).forEach(p=>{if(xi.length<11)xi.push(p);});
+  return xi.slice(0,11);
+}
+
+/* ── DRAFT SCREEN ──────────────────────────────────────────────────── */
+function startDraft(){
+  S.tourData=null;S.phase=0;S.spin=null;
+  S.filter='ALL';S.sapSlot=-1;
+  // Blind/hard: only A-Z sort allowed (don't reveal rankings)
+  const hideRatingSorts=S.mode==='blind'||S.diff==='hard';
+  S.sort=hideRatingSorts?'name':'combo';
+  qsa('.srt').forEach(b=>{
+    const isRating=b.dataset.s!=='name';
+    b.classList.toggle('hidden',hideRatingSorts&&isRating);
+    b.classList.toggle('on',b.dataset.s===S.sort);
+  });
+  qsa('.fp').forEach(p=>p.classList.toggle('on',p.dataset.f==='ALL'));
+  qs('#b-tour').disabled=true;
+  showSpinIdle();renderXI();renderStrength();renderRerolls();updatePickNum();renderPlayerList();
+  go('draft');
+  if(S.spin){showSpinResult(S.spin);}
+}
+
+function renderXI(){
+  const c=qs('#xi-slots');c.innerHTML='';
+  const filledCount=S.picks.filter(Boolean).length;
+  const needsWK=filledCount===10&&!S.picks.some(p=>p&&p.role==='WK');
+  for(let i=0;i<11;i++){
+    const p=S.picks[i];
+    const d=document.createElement('div');
+    d.className='xslot'+(p?' filled':'')+(i===10&&needsWK?' needs-wk':'');
+    d.innerHTML=`<span class="sn">${i+1}</span>`;
+    if(p){
+      const clr=rc(p.role);
+      d.style.borderColor=clr;d.style.background=clr+'1a';
+      d.innerHTML+=`<div style="color:${clr};display:flex;align-items:center;justify-content:center;margin-top:5px">${RICO[p.role]||''}</div>`;
+      d.title=`#${i+1}: ${p.name}`;
+      d.onclick=()=>openSAP(i);
+    }
+    c.appendChild(d);
+  }
+}
+
+function renderStrength(){
+  const str=calcStrength(S.picks);
+  const filledCount=S.picks.filter(Boolean).length;
+  if(!filledCount){
+    qs('#str-val').textContent='—';
+    qs('#str-grade').textContent='Pick players';
+    qs('#str-grade').style.cssText='background:var(--bg3);color:var(--t3);padding:3px 9px;border-radius:20px';
+    qs('#sb-bat').style.width='0';qs('#sb-bowl').style.width='0';
+    qs('#sv-bat').textContent='—';qs('#sv-bowl').textContent='—';
+    qs('#str-warn').classList.add('hidden');return;
+  }
+  const g=grade(str.overall);
+  qs('#str-val').textContent=str.overall;
+  qs('#str-grade').textContent=g.lbl;
+  qs('#str-grade').style.cssText=`background:${g.clr}22;color:${g.clr};border:1px solid ${g.clr}44;padding:3px 9px;border-radius:20px;font-size:.7rem;font-weight:700`;
+  // Use normalised range 400-950 for bars
+  const norm=v=>Math.max(0,Math.min(100,(v-400)/5.5));
+  qs('#sb-bat').style.width=norm(str.bat)+'%';
+  qs('#sb-bowl').style.width=norm(str.bowl)+'%';
+  qs('#sv-bat').textContent=str.bat||'—';qs('#sv-bowl').textContent=str.bowl||'—';
+  // Warnings
+  const v=S.picks.filter(Boolean);
+  const numBowlers=v.filter(p=>p.role==='BOWL'||p.role==='AR').length;
+  const battersInTail=v.filter((p,i)=>p&&p.role==='BAT'&&i>=7).length;
+  const warn=qs('#str-warn');
+  if(battersInTail>0){
+    warn.classList.remove('hidden');
+    qs('#str-warn-txt').textContent=`${battersInTail} batter(s) at #8-11 — bowling attack will be penalised in simulation`;
+  } else if(numBowlers<4&&filledCount>=7){
+    warn.classList.remove('hidden');
+    qs('#str-warn-txt').textContent=`Only ${numBowlers} bowler(s) — need at least 4 to set a full bowling attack`;
+  } else {warn.classList.add('hidden');}
+}
+
+function renderRerolls(){
+  const max=S.diff==='easy'?3:S.diff==='normal'?1:0;
+  const c=qs('#rpips');c.innerHTML='';
+  for(let i=0;i<max;i++){const d=document.createElement('div');d.className='rpip'+(i<S.rerolls?' on':'');c.appendChild(d);}
+  qs('#rdiff').textContent=max===0?'Hard mode — no rerolls':`${S.rerolls}/${max} reroll${max!==1?'s':''} remaining`;
+  qs('#b-reroll').disabled=S.rerolls<=0||S.diff==='hard';
+}
+
+function updatePickNum(){
+  const n=S.picks.filter(Boolean).length+1;
+  qs('#d-pn').textContent=Math.min(n,11);
+  qs('#d-pn2').textContent=Math.min(n,11);
+}
+
+/* ── SPIN ANIMATION ────────────────────────────────────────────────── */
+let _spinLock=false;
+function spinTeam(){
+  if(_spinLock) return;
+  // Prevent re-spinning without picking — that would be cheating
+  if(S.spin){
+    toast('Pick a player from this team first — or use your reroll','warn');
+    return;
+  }
+  const avail=SLOTS.filter(s=>getSquad(s.tc,s.y,S.mode).some(p=>!S.pickedIds.has(p.id)));
+  if(!avail.length){toast('No more available teams!','warn');return;}
+  const chosen=avail[Math.floor(Math.random()*avail.length)];
+  doSpinAnim(chosen,()=>{S.spin=chosen;showSpinResult(chosen);renderPlayerList();saveDraft();});
+}
+function doSpinAnim(final,onDone){
+  _spinLock=true;
+  qs('#spin-idle').classList.add('hidden');
+  qs('#spin-result').classList.add('hidden');
+  const runEl=qs('#spin-running');runEl.classList.remove('hidden');
+  const reel=qs('#spin-reel');
+  const items=[];
+  for(let i=0;i<22;i++){const s=SLOTS[Math.floor(Math.random()*SLOTS.length)];items.push(s);}
+  items.push(final);
+  const H=44;
+  reel.classList.remove('settling');
+  reel.style.transform='translateY(0)';
+  reel.innerHTML=items.map(it=>{const t=TEAMS[it.tc];return`<div class="reel-item" style="color:${t?.color||'#fff'}"><div class="reel-dot" style="background:${t?.color||'#fff'}"></div>${t?.name||it.tc} <span style="opacity:.6;font-size:.7rem">'${String(it.y).slice(-2)}</span></div>`;}).join('');
+  let frame=0;const N=items.length-1;
+  function step(){
+    frame++;
+    const p=frame/N;
+    const delay=35+Math.pow(p,2.5)*560;
+    reel.style.transform=`translateY(-${frame*H}px)`;
+    if(frame<N){setTimeout(step,delay);}
+    else{
+      reel.classList.add('settling');
+      reel.style.transform=`translateY(-${N*H}px)`;
+      setTimeout(()=>{runEl.classList.add('hidden');_spinLock=false;onDone();},580);
+    }
+  }
+  setTimeout(step,40);
+}
+function showSpinIdle(){qs('#spin-idle').classList.remove('hidden');qs('#spin-running').classList.add('hidden');qs('#spin-result').classList.add('hidden');}
+function showSpinResult(spin){
+  qs('#spin-idle').classList.add('hidden');qs('#spin-running').classList.add('hidden');
+  const re=qs('#spin-result');re.classList.remove('hidden');
+  const team=TEAMS[spin.tc];if(!team) return;
+  const chip=qs('#spin-chip');
+  chip.style.borderColor=team.color;chip.style.color=team.color;chip.style.background=team.color+'1a';
+  chip.className='team-chip';void chip.offsetWidth;chip.style.animation='none';chip.offsetHeight;chip.style.animation='';
+  chip.innerHTML=`<div style="width:8px;height:8px;border-radius:50%;background:${team.color};flex-shrink:0"></div>${team.name}<span class="wcy">• ${spin.y} WC</span>`;
+  const sq=getSquad(spin.tc,spin.y,S.mode);
+  qs('#spin-sub').textContent=`${sq.length} players in squad · click any to place in XI`;
+  qs('#b-reroll').disabled=S.rerolls<=0||S.diff==='hard';
+}
+
+/* ── PLAYER LIST ───────────────────────────────────────────────────── */
+function renderPlayerList(){
+  const sc=qs('#p-scroll');const cnt=qs('#p-cnt');
+  if(!S.spin){sc.innerHTML='<div style="padding:16px;text-align:center;color:var(--t3);font-size:.82rem">Spin a team to see their squad</div>';cnt.textContent='';return;}
+  let sq=getSquad(S.spin.tc,S.spin.y,S.mode);
+  sq=filterSquad(sq,S.filter);
+  sq=sortSquad(sq,S.sort);
+  const showR=S.mode!=='blind'&&S.diff!=='hard';
+  cnt.textContent=`${sq.length} players`;
+  if(!sq.length){sc.innerHTML='<div style="padding:12px;text-align:center;color:var(--t3);font-size:.78rem">No players match filter</div>';return;}
+  sc.innerHTML='';
+  sq.forEach(p=>{
+    const isPicked=S.pickedIds.has(p.id);
+    const clr=rc(p.role);
+    const row=document.createElement('div');
+    row.className='prow'+(isPicked?' picked':'');
+    if(showR){
+      row.innerHTML=`<div class="role-ico" style="background:${clr}1a">${RICO[p.role]||''}</div>
+        <div class="pname">${p.name}<small>${TEAMS[p.country]?.name||p.country}</small></div>
+        <div class="rchip" style="background:${batBg(p.br)};color:${batClr(p.br)}" title="Batting: ${p.br}">${RICO.BAT} ${p.br}</div>
+        <div class="rchip" style="background:${bowlBg(p.wr)};color:${bowlClr(p.wr)}" title="Bowling: ${p.wr}">${RICO.BOWL} ${p.wr}</div>`;
+    } else {
+      row.innerHTML=`<div class="role-ico" style="background:${clr}1a">${RICO[p.role]||''}</div><div class="pname">${p.name}<small>${TEAMS[p.country]?.name||p.country}</small></div><span class="blind-nd dim">—</span>`;
+    }
+    if(!isPicked) row.onclick=()=>openPositionPicker(p);
+    sc.appendChild(row);
+  });
+}
+
+/* ── POSITION PICKER ───────────────────────────────────────────────── */
+function openPositionPicker(player){
+  const filledCount=S.picks.filter(Boolean).length;
+  if(filledCount>=11){toast('XI is complete — tap a slot to move position','warn');return;}
+  // Enforce WK if last slot
+  const lastEmpty=S.picks.findIndex(p=>p===null);
+  if(filledCount===10&&!S.picks.some(p=>p&&p.role==='WK')&&player.role!=='WK'){
+    openModal('⚠️ Wicketkeeper Required',
+      'Your XI must include at least one wicketkeeper. Please select a WK-batter.',null,false);
+    return;
+  }
+  qs('#modal-title').textContent=`Place ${player.name}`;
+  qs('#modal-body').textContent='Choose a position in your XI:';
+  qs('#modal-act').classList.add('hidden');
+  const grid=qs('#modal-pos');grid.classList.remove('hidden');grid.innerHTML='';
+  for(let i=0;i<11;i++){
+    const occ=S.picks[i];
+    const btn=document.createElement('div');
+    btn.className='pos-btn'+(occ?' occ':'');
+    const pShort=occ?occ.name.split(' ').pop():'Empty';
+    btn.innerHTML=`<div class="pn" style="color:${occ?rc(occ.role):'var(--t1)'}">${i+1}</div><div class="pp">${pShort}</div>`;
+    const slot=i;
+    btn.onclick=()=>{
+      closeModal();
+      if(occ){
+        // Warn: slot occupied
+        openModal('Slot Occupied',`Position ${slot+1} has ${occ.name}. Replace them with ${player.name}?`,
+          ()=>doPlace(player,slot,occ),true);
+      } else {
+        doPlace(player,slot,null);
+      }
+    };
+    grid.appendChild(btn);
+  }
+  openModalEl();
+}
+
+function doPlace(player,slot,evicted){
+  const ratings=getRatings(player,S.mode,S.spin?.y);
+  const pick={...player,br:ratings.bat,wr:ratings.bowl,teamCode:S.spin.tc,wcYear:S.spin.y};
+  if(evicted){
+    // Return evicted player to pool
+    S.pickedIds.delete(evicted.id);
+  }
+  S.picks[slot]=pick;
+  S.pickedIds.add(player.id);
+  saveDraft();
+  renderXI();renderStrength();updatePickNum();
+  const fc=S.picks.filter(Boolean).length;
+  if(fc>=11){
+    qs('#b-tour').disabled=false;
+    toast('XI complete — ready to simulate! 🏏','ok');
+  } else {
+    S.spin=null;showSpinIdle();renderPlayerList();
+    toast(`${player.name} placed at #${slot+1}`,'ok');
+  }
+}
+
+/* ── SLOT ACTION PANEL (tap a filled slot) ─────────────────────────── */
+function openSAP(idx){
+  const p=S.picks[idx];if(!p) return;
+  S.sapSlot=idx;
+  qs('#sap-name').textContent=p.name;
+  const showR=S.mode!=='blind'&&S.diff!=='hard';
+  qs('#sap-info').textContent=`Position ${idx+1} · ${p.role} · ${TEAMS[p.teamCode]?.name||p.teamCode} '${String(p.wcYear).slice(-2)}`+(showR?` · Bat ${p.br} / Bowl ${p.wr}`:'');
+  qs('#sap').classList.add('open');qs('#sap-ov').classList.add('open');
+}
+function closeSAP(){qs('#sap').classList.remove('open');qs('#sap-ov').classList.remove('open');S.sapSlot=-1;}
+
+/* ── MOVE POSITION (from SAP) ───────────────────────────────────────── */
+function openMoveFor(srcIdx){
+  const p=S.picks[srcIdx];if(!p) return;
+  qs('#modal-title').textContent=`Move ${p.name}`;
+  qs('#modal-body').textContent='Choose a new position:';
+  qs('#modal-act').classList.add('hidden');
+  const grid=qs('#modal-pos');grid.classList.remove('hidden');grid.innerHTML='';
+  for(let i=0;i<11;i++){
+    const occ=S.picks[i];
+    const isSelf=i===srcIdx;
+    const btn=document.createElement('div');
+    btn.className='pos-btn'+(occ&&!isSelf?' occ':'')+(isSelf?' selected':'');
+    const lbl=isSelf?'Here':occ?occ.name.split(' ').pop():'Empty';
+    btn.innerHTML=`<div class="pn" style="color:${occ&&!isSelf?rc(occ.role):'var(--t1)'}">${i+1}</div><div class="pp">${lbl}</div>`;
+    if(isSelf){btn.style.borderColor='var(--acc)';btn.style.background='var(--adim)';}
+    const dest=i;
+    btn.onclick=()=>{
+      closeModal();
+      if(dest===srcIdx){toast('Same position — no change.');return;}
+      if(occ&&!isSelf){
+        // Swap
+        S.picks[srcIdx]=occ;
+        S.picks[dest]=p;
+        toast(`Swapped #${srcIdx+1} and #${dest+1}`,'ok');
+      } else {
+        // Move to empty
+        S.picks[srcIdx]=null;
+        S.picks[dest]=p;
+        toast(`${p.name} moved to #${dest+1}`,'ok');
+      }
+      saveDraft();renderXI();renderStrength();
+    };
+    grid.appendChild(btn);
+  }
+  openModalEl();
+}
+
+/* ── DRAFT PERSISTENCE ──────────────────────────────────────────────── */
+function saveDraft(){
+  localStorage.setItem('cwcd',JSON.stringify({
+    mode:S.mode,diff:S.diff,rerolls:S.rerolls,
+    picks:S.picks,
+    pickedIds:[...S.pickedIds],spin:S.spin,ts:Date.now()
+  }));
+}
+function checkSavedDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem('cwcd'));
+    const fc=(d?.picks||[]).filter(Boolean).length;
+    if(d&&fc>0&&fc<11){S.savedDraft=d;qs('#h-cont').classList.remove('hidden');}
+  }catch{}
+}
+function resumeDraft(){
+  const d=S.savedDraft;
+  S.mode=d.mode;S.diff=d.diff;S.rerolls=d.rerolls;
+  S.picks=d.picks||new Array(11).fill(null);
+  S.pickedIds=new Set(d.pickedIds||[]);
+  S.spin=d.spin||null;
+  startDraft();
+}
+function clearDraft(){localStorage.removeItem('cwcd');S.savedDraft=null;}
+
+/* ── MODAL ──────────────────────────────────────────────────────────── */
+let _mOk=null;
+function openModal(title,body,okCb,showOk=true){
+  qs('#modal-title').textContent=title;qs('#modal-body').textContent=body;
+  qs('#modal-pos').classList.add('hidden');
+  qs('#modal-act').classList.remove('hidden');
+  qs('#modal-ok').classList.toggle('hidden',!showOk||!okCb);
+  _mOk=okCb;openModalEl();
+}
+function openModalEl(){qs('#modal-bg').classList.add('open');}
+function closeModal(){qs('#modal-bg').classList.remove('open');qs('#modal-pos').classList.add('hidden');qs('#modal-act').classList.remove('hidden');}
+qs('#modal-cancel').onclick=closeModal;
+qs('#modal-ok').onclick=()=>{closeModal();_mOk&&_mOk();};
+qs('#modal-bg').onclick=e=>{if(e.target===qs('#modal-bg'))closeModal();};
+
+/* ── TOURNAMENT ENGINE ───────────────────────────────────────────────── */
+let _seed=Date.now();
+function rng(){_seed=(_seed*1664525+1013904223)&0xffffffff;return(_seed>>>0)/0xffffffff;}
+function rngN(lo,hi){return lo+Math.floor(rng()*(hi-lo+1));}
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+/* Fixed simulation: team quality determines results, not luck */
+function innings(bat,bowl,yr){
+  const era=ERA[yr]||0;
+  const diff=bat-bowl;
+  const base=252+diff*0.48+era;          // diff multiplier high so quality matters
+  const nat=(rng()-.5)*65;               // natural variance ±32
+  const event=rng()<0.13?(rng()>.5?55:-50)*rng():0; // 13% big event
+  return Math.max(75,Math.min(430,Math.round(base+nat+event)));
+}
+function wkts(bat,bowl){
+  const diff=bowl-bat;
+  return Math.min(10,Math.max(2,Math.round(5+diff*.006+(rng()-.5)*4)));
+}
+function overs(){return`${rngN(40,50)}.${rngN(0,5)}`;}
+
+function simMatch(tA,tB){
+  const yA=tA.wcYear||2011,yB=tB.wcYear||2011;
+  const rA=innings(tA.strength.bat,tB.strength.bowl,yA);
+  const rB=innings(tB.strength.bat,tA.strength.bowl,yB);
+  const wA=wkts(tA.strength.bat,tB.strength.bowl);
+  const wB=wkts(tB.strength.bat,tA.strength.bowl);
+  const inA={r:rA,w:wA,ov:overs()};
+  const inB={r:rB,w:wB,ov:overs()};
+  const aWins=rA>rB;
+  const winner=aWins?tA:tB,loser=aWins?tB:tA;
+  const margin=aWins?`${rA-rB} runs`:`${10-wB} wickets`;
+  const motm=winner.players[rngN(0,Math.min(5,winner.players.length-1))]?.name||'';
+  return{tA,tB,inA,inB,aWins,winner,loser,margin,resultStr:`${winner.name} won by ${margin}`,motm};
+}
+
+function addStats(st,m){
+  const scorer=m.winner.players[rngN(0,Math.min(4,m.winner.players.length-1))];
+  if(scorer) st.runs[scorer.name]=(st.runs[scorer.name]||0)+rngN(20,130);
+  const bwls=m.loser.players.filter(p=>p.role==='BOWL'||p.role==='AR');
+  if(bwls.length){const bw=bwls[rngN(0,Math.min(2,bwls.length-1))];st.wkts[bw.name]=(st.wkts[bw.name]||0)+rngN(0,4);}
+  const fl=m.winner.players[rngN(0,m.winner.players.length-1)];
+  if(fl) st.cats[fl.name]=(st.cats[fl.name]||0)+rngN(0,2);
+  if(m.motm) st.motm[m.motm]=(st.motm[m.motm]||0)+1;
+}
+
+function buildTournament(){
+  _seed=Date.now();
+  const mode=S.mode==='blind'?'wc':S.mode;
+  const userStr=calcStrength(S.picks);
+  const userTeam={
+    id:'USER',name:'Your XI',shortName:'Your XI',color:'#e8c547',
+    teamCode:'USER',wcYear:2011,players:S.picks.filter(Boolean),
+    strength:userStr,isUser:true,pts:0,won:0,lost:0,nrr:0,gp:0
+  };
+  const used=new Set();const opp=[];
+  for(const sl of shuffle(SLOTS)){
+    if(opp.length>=9) break;
+    const k=sl.tc+'|'+sl.y;if(used.has(k)) continue;
+    const xi=buildBestXI(sl.tc,sl.y,mode);if(xi.length<7) continue;
+    used.add(k);
+    const xiR=xi.map(p=>({...p,...(()=>{const r=getRatings(p,mode,sl.y);return{br:r.bat,wr:r.bowl};})()}));
+    const str=calcStrength(xiR);
+    const tm=TEAMS[sl.tc];
+    opp.push({
+      id:sl.tc+'_'+sl.y,name:`${tm?.name||sl.tc} (${sl.y})`,
+      shortName:(tm?.name||sl.tc).replace(/West /,'WI ').split(' ').slice(0,2).join(' '),
+      color:tm?.color||'#888',teamCode:sl.tc,wcYear:sl.y,
+      players:xiR,strength:str,pts:0,won:0,lost:0,nrr:0,gp:0
+    });
+  }
+  return{
+    teams:shuffle([userTeam,...opp.slice(0,9)]),
+    matches:null,sf:null,final:null,champion:null,
+    stats:{runs:{},wkts:{},cats:{},motm:{}}
+  };
+}
+
+function simRoundRobin(T){
+  const tm=T.teams;const ms=[];
+  for(let i=0;i<tm.length;i++) for(let j=i+1;j<tm.length;j++){
+    const m=simMatch(tm[i],tm[j]);
+    m.winner.pts+=2;m.winner.won++;m.winner.gp++;
+    m.loser.lost++;m.loser.gp++;
+    const wr=(m.aWins?m.inA:m.inB).r/50,lr=(m.aWins?m.inB:m.inA).r/50;
+    m.winner.nrr+=wr-lr;m.loser.nrr-=wr-lr;
+    addStats(T.stats,m);ms.push(m);
+  }
+  tm.sort((a,b)=>b.pts-a.pts||b.nrr-a.nrr);
+  T.matches=ms;
+}
+
+/* ── TOURNAMENT SCREEN ───────────────────────────────────────────────── */
+function startTournament(){
+  S.tourData=buildTournament();S.phase=0;S.matchFilter='mine';
+  clearDraft();go('tour');renderPhase(0);
+}
+const PNAMES=['Group Stage','Semi-Finals','Final'];
+function renderPhase(ph){
+  S.phase=ph;
+  qs('#tour-title').textContent=PNAMES[ph]||'Done';
+  qs('#tour-pill').textContent=PNAMES[ph]||'Done';
+  qs('#b-prev').disabled=ph===0;
+  qs('#b-next').textContent=ph>=2?'See Results →':'Next Round →';
+  if(ph===0) renderGroupPhase();
+  else if(ph===1) renderSFPhase();
+  else if(ph===2) renderFinalPhase();
+  else showResults();
+}
+function renderGroupPhase(){
+  const T=S.tourData;
+  if(!T.matches) simRoundRobin(T);
+  renderStandings(T.teams);buildMatchTabs(T);renderMatches(T.matches);renderTStats('tour-stats');
+}
+function renderSFPhase(){
+  const T=S.tourData;
+  if(!T.matches) simRoundRobin(T);
+  if(!T.sf){
+    const[t1,t2,t3,t4]=T.teams;
+    const sf1=simMatch(t1,t4),sf2=simMatch(t2,t3);
+    [sf1,sf2].forEach(m=>addStats(T.stats,m));
+    T.sf=[sf1,sf2];T.sfW=[sf1.winner,sf2.winner];
+  }
+  renderSFBox(T.sf,T.sfW);buildSFTabs();renderMatches(T.sf);renderTStats('tour-stats');
+}
+function renderFinalPhase(){
+  const T=S.tourData;
+  if(!T.final){
+    const fin=simMatch(T.sfW[0],T.sfW[1]);
+    addStats(T.stats,fin);T.final=fin;T.champion=fin.winner;
+  }
+  renderFinBox(T.sfW,T.champion);buildFinTabs();renderMatches([T.final]);renderTStats('tour-stats');
+}
+
+function renderStandings(teams){
+  const el=qs('#std-box');
+  el.innerHTML=`<div class="std-hdr"><span>#</span><span>Team</span><span>W</span><span>L</span><span>NRR</span><span>Pts</span></div>`;
+  teams.forEach((t,i)=>{
+    const r=document.createElement('div');
+    r.className='std-row'+(t.isUser?' me':'')+(i<4?' q':'');
+    r.innerHTML=`<span class="std-pos">${i<4?'✓':i+1}</span><span class="std-name" style="color:${t.color}">${t.name}</span><span class="std-wl">${t.won}</span><span class="std-wl">${t.lost}</span><span class="std-nrr">${t.nrr>=0?'+':''}${t.nrr.toFixed(2)}</span><span class="std-pts">${t.pts}</span>`;
+    el.appendChild(r);
+  });
+}
+function renderSFBox(sfs,sfW){
+  const el=qs('#std-box');el.innerHTML=`<div class="std-hdr"><span></span><span>Fixture</span><span></span><span></span><span></span><span>→</span></div>`;
+  sfs.forEach((m,i)=>{
+    const r=document.createElement('div');r.className='std-row';
+    const w=sfW[i];
+    r.innerHTML=`<span class="std-pos xs dim">SF${i+1}</span><span class="std-name" style="color:${m.tA.color}">${m.tA.shortName}</span><span class="xs dim">vs</span><span class="std-name" style="color:${m.tB.color}">${m.tB.shortName}</span><span></span><span class="std-pts" style="color:${w.color}">${w.shortName}</span>`;
+    el.appendChild(r);
+  });
+}
+function renderFinBox(fin,champ){
+  const el=qs('#std-box');el.innerHTML=`<div class="std-hdr"><span></span><span>Final</span><span></span><span></span><span></span><span>🏆</span></div>`;
+  fin.forEach(t=>{
+    const r=document.createElement('div');
+    r.className='std-row'+(t===champ?' q':'')+(t.isUser?' me':'');
+    r.innerHTML=`<span class="std-pos">${t===champ?'🏆':'🥈'}</span><span class="std-name" style="color:${t.color}">${t.name}</span><span></span><span></span><span></span><span class="std-pts">${t===champ?'Champion':''}</span>`;
+    el.appendChild(r);
+  });
+}
+
+/* Match tabs */
+function buildMatchTabs(T){
+  const tb=qs('#m-tabs');tb.innerHTML='';
+  const tabs=[
+    {id:'mine',lbl:'My Matches'},
+    {id:'all',lbl:`All ${T.matches.length}`},
+    ...T.teams.filter(t=>!t.isUser).slice(0,5).map(t=>({id:t.id,lbl:t.shortName}))
+  ];
+  tabs.forEach(tab=>{
+    const d=document.createElement('div');
+    d.className='mtab'+(tab.id===S.matchFilter?' on':'');
+    d.textContent=tab.lbl;
+    d.onclick=()=>{S.matchFilter=tab.id;qsa('.mtab').forEach(x=>x.classList.remove('on'));d.classList.add('on');renderMatches(T.matches);};
+    tb.appendChild(d);
+  });
+}
+function buildSFTabs(){const tb=qs('#m-tabs');tb.innerHTML='<div class="mtab on">Semi-Finals</div>';}
+function buildFinTabs(){const tb=qs('#m-tabs');tb.innerHTML='<div class="mtab on">The Final</div>';}
+
+function filterMatches(ms){
+  if(S.matchFilter==='all') return ms;
+  if(S.matchFilter==='mine') return ms.filter(m=>m.tA.isUser||m.tB.isUser);
+  return ms.filter(m=>m.tA.id===S.matchFilter||m.tB.id===S.matchFilter);
+}
+function renderMatches(ms){
+  const vis=filterMatches(ms);
+  qs('#match-lbl').textContent=`${vis.length} Match${vis.length!==1?'es':''}`;
+  const c=qs('#match-list');c.innerHTML='';
+  if(!vis.length){c.innerHTML='<div style="padding:14px;text-align:center;color:var(--t3);font-size:.8rem">No matches in this filter</div>';return;}
+  vis.forEach((m,i)=>{
+    const isMe=m.tA.isUser||m.tB.isUser;
+    const card=document.createElement('div');card.className='mcard'+(isMe?' me':'');
+    card.innerHTML=`
+      <div class="mcard-hdr"><span class="mlbl">Match ${i+1}${isMe?' ⭐':''}</span>${m.motm?`<span class="motm-lbl">⭐ ${m.motm}</span>`:''}</div>
+      <div class="mteams">
+        <div class="mteam">
+          <div class="mteam-name ${m.aWins?'win':'lose'}" style="color:${m.tA.color}">${m.tA.name}</div>
+          <div class="mteam-score ${m.aWins?'':'lose'}">${m.inA.r}/${m.inA.w} <span class="xs dim">(${m.inA.ov})</span></div>
+        </div>
+        <div class="mvsep">vs</div>
+        <div class="mteam r">
+          <div class="mteam-name ${!m.aWins?'win':'lose'}" style="color:${m.tB.color}">${m.tB.name}</div>
+          <div class="mteam-score ${!m.aWins?'':'lose'}">${m.inB.r}/${m.inB.w} <span class="xs dim">(${m.inB.ov})</span></div>
+        </div>
+      </div>
+      <div class="mresult">${m.resultStr}</div>`;
+    c.appendChild(card);
+  });
+}
+function renderTStats(id){
+  const T=S.tourData;if(!T) return;const el=qs('#'+id);if(!el) return;
+  const st=T.stats;
+  const top=(o,n=4)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n)
+    .map(([k,v])=>`<div class="srow"><span class="srow-n">${k}</span><span class="srow-v">${v}</span></div>`).join('');
+  el.innerHTML=`
+    <div class="scard"><h4>${RICO.BAT} Top Scorers</h4>${top(st.runs)||'<p class="xs dim">—</p>'}</div>
+    <div class="scard"><h4>${RICO.BOWL} Most Wickets</h4>${top(st.wkts)||'<p class="xs dim">—</p>'}</div>
+    <div class="scard"><h4>🤿 Most Catches</h4>${top(st.cats||{})||'<p class="xs dim">—</p>'}</div>
+    <div class="scard"><h4>⭐ MoTM Awards</h4>${top(st.motm)||'<p class="xs dim">—</p>'}</div>`;
+}
+
+/* ── RESULTS ─────────────────────────────────────────────────────────── */
+function ensureSimDone(){
+  const T=S.tourData;
+  if(!T.matches) simRoundRobin(T);
+  if(!T.sf){
+    const[t1,t2,t3,t4]=T.teams;
+    const sf1=simMatch(t1,t4),sf2=simMatch(t2,t3);
+    [sf1,sf2].forEach(m=>addStats(T.stats,m));
+    T.sf=[sf1,sf2];T.sfW=[sf1.winner,sf2.winner];
+  }
+  if(!T.final){
+    const fin=simMatch(T.sfW[0],T.sfW[1]);
+    addStats(T.stats,fin);T.final=fin;T.champion=fin.winner;
+  }
+}
+function showResults(){
+  const T=S.tourData;ensureSimDone();
+  const userPos=T.teams.findIndex(t=>t.isUser);
+  const userInSF=T.sf.some(m=>m.tA.isUser||m.tB.isUser);
+  const userInFin=T.final.tA.isUser||T.final.tB.isUser;
+  const userWon=T.champion.isUser;
+  let oc,icon,title,sub;
+  if(userWon){oc='won';icon='🏆';title='World Champion!';sub=`Your XI went all the way — ${T.champion.name} lifted the trophy!`;}
+  else if(userInFin){oc='fin';icon='🥈';title='Runners-Up';sub=`Your XI reached the Final but fell to ${T.champion.name}.`;}
+  else if(userInSF){oc='semi';icon='🏅';title='Semi-Finalist';sub=`Your XI made the semi-finals — eliminated by ${T.sf.find(m=>m.loser.isUser)?.winner.name||'opponents'}.`;}
+  else{const pos=['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'][userPos]||`${userPos+1}th`;oc='grp';icon='💔';title='Group Stage Exit';sub=`Finished ${pos} in the group. ${T.champion.name} won the tournament.`;}
+  saveHistory({oc,icon,title,champion:T.champion?.name||'?',picks:S.picks.filter(Boolean).map(p=>({name:p.name,role:p.role,tc:p.teamCode,y:p.wcYear,br:p.br,wr:p.wr})),mode:S.mode,diff:S.diff,ts:Date.now()});
+  refreshHomeStats();go('results');
+  qs('#res-banner').innerHTML=`<div class="res-trophy">${icon}</div><div class="res-title">${title}</div><div class="res-sub">${sub}</div><div class="res-sub" style="margin-top:6px;font-size:.75rem">Opponent field: ${T.teams.filter(t=>!t.isUser).map(t=>`<span style="color:${t.color}">${t.shortName}</span>`).join(' · ')}</div><div class="res-oc oc-${oc}">${{won:'Champion 🏆',fin:'Runner-Up 🥈',semi:'Semi-Finalist 🏅',grp:'Group Stage Exit'}[oc]}</div>`;
+  const showR=S.mode!=='blind'&&S.diff!=='hard';
+  qs('#xi-final').innerHTML=S.picks.filter(Boolean).map((p,i)=>{
+    const clr=rc(p.role);
+    return`<div class="xfrow"><span class="xf-pos">${i+1}</span><span class="xf-name">${p.name}</span><span class="xf-tag" style="background:${clr}1a;color:${clr}">${p.role}</span>${showR?`<span class="xf-rat">${RICO.BAT}${p.br} ${RICO.BOWL}${p.wr}</span>`:''}<span class="xf-src">${TEAMS[p.teamCode]?.name||p.teamCode} '${String(p.wcYear).slice(-2)}</span></div>`;
+  }).join('');
+  renderTStats('res-stats');
+}
+
+/* ── HISTORY ─────────────────────────────────────────────────────────── */
+function loadHistory(){try{return JSON.parse(localStorage.getItem('cwch')||'[]');}catch{return[];}}
+function saveHistory(e){let h=loadHistory();h.unshift(e);localStorage.setItem('cwch',JSON.stringify(h.slice(0,50)));}
+function refreshHomeStats(){
+  const h=loadHistory();
+  if(!h.length){qs('#h-stats').classList.add('hidden');return;}
+  const w=h.filter(x=>x.oc==='won').length;
+  qs('#h-stats').classList.remove('hidden');
+  qs('#hs-g').textContent=h.length;qs('#hs-w').textContent=w;
+  qs('#hs-r').textContent=Math.round(w/h.length*100)+'%';
+}
+function renderHistory(){
+  const h=loadHistory();
+  const w=h.filter(x=>x.oc==='won').length;
+  const f=h.filter(x=>x.oc==='fin'||x.oc==='semi').length;
+  qs('#stat-sum').innerHTML=`<div class="sum-card"><div class="sum-v">${h.length}</div><div class="sum-l">Games</div></div><div class="sum-card"><div class="sum-v">${w}</div><div class="sum-l">Wins 🏆</div></div><div class="sum-card"><div class="sum-v">${f}</div><div class="sum-l">Finals</div></div>`;
+  if(!h.length){qs('#hist-list').innerHTML='<p class="dim xs" style="padding:20px;text-align:center">No games yet!</p>';return;}
+  qs('#hist-list').innerHTML=h.map(e=>`<div class="hcard"><div class="hcard-ico ${e.oc==='won'?'hi-won':e.oc==='fin'||e.oc==='semi'?'hi-fin':'hi-grp'}">${e.icon||'🎮'}</div><div class="hcard-body"><h4>${e.title||e.oc} — ${e.champion||'?'} won</h4><p>${(e.picks||[]).slice(0,3).map(p=>p.name).join(', ')}${(e.picks?.length||0)>3?'…':''} · ${e.mode||''} ${e.diff||''}</p></div><span class="hcard-date">${new Date(e.ts).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'})}</span></div>`).join('');
+}
+
+/* ── EVENT BINDINGS ──────────────────────────────────────────────────── */
+qs('#b-home').onclick=()=>go('home');
+qs('#h-new').onclick=()=>go('mode');
+qs('#h-cont').onclick=resumeDraft;
+qs('#h-hist').onclick=()=>{renderHistory();go('stats');};
+qs('#bk-mode').onclick=()=>go('home');
+qs('#bk-diff').onclick=()=>go('mode');
+qs('#bk-stats').onclick=()=>go('home');
+
+qsa('.cc[data-m]').forEach(c=>c.onclick=()=>{S.mode=c.dataset.m;qsa('.cc[data-m]').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');setTimeout(()=>go('diff'),200);});
+qsa('.cc[data-d]').forEach(c=>c.onclick=()=>{
+  S.diff=c.dataset.d;S.rerolls=S.diff==='easy'?3:S.diff==='normal'?1:0;
+  S.picks=new Array(11).fill(null);S.pickedIds=new Set();S.spin=null;
+  qsa('.cc[data-d]').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');
+  setTimeout(()=>startDraft(),200);
+});
+
+qs('#b-spin').onclick=spinTeam;
+qs('#b-reroll').onclick=()=>{
+  if(S.rerolls<=0) return;
+  S.rerolls--;
+  // Clear current spin so spinTeam() doesn't block — reroll is an explicit bypass
+  S.spin=null;
+  spinTeam();
+  renderRerolls();
+  saveDraft();
+};
+
+// UNDO: removes most recently placed player
+qs('#d-pn2').parentElement.querySelector('button')?.remove?.(); // cleanup if exists
+qs('#b-tour').onclick=()=>{
+  if(!S.picks.some(p=>p&&p.role==='WK')){openModal('⚠️ No Wicketkeeper','Your XI must include at least one wicketkeeper.',null,false);return;}
+  startTournament();
+};
+
+// We'll add undo via keyboard/swipe; for button we use draft footer
+// Since there's no dedicated undo button in v3, handle via SAP
+qs('#sap-ov').onclick=closeSAP;
+qs('#sap-close').onclick=closeSAP;
+qs('#sap-move').onclick=()=>{const idx=S.sapSlot;closeSAP();if(idx>=0) openMoveFor(idx);};
+
+qsa('.fp').forEach(p=>p.onclick=()=>{S.filter=p.dataset.f;qsa('.fp').forEach(x=>x.classList.remove('on'));p.classList.add('on');renderPlayerList();});
+qsa('.srt').forEach(b=>b.onclick=()=>{S.sort=b.dataset.s;qsa('.srt').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderPlayerList();});
+
+qs('#b-next').onclick=()=>{if(S.phase<2){S.phase++;renderPhase(S.phase);}else showResults();};
+qs('#b-prev').onclick=()=>{if(S.phase>0){S.phase--;renderPhase(S.phase);}};
+qs('#b-skip').onclick=()=>{ensureSimDone();showResults();};
+
+qs('#b-again').onclick=()=>{
+  S.picks=new Array(11).fill(null);S.pickedIds=new Set();
+  S.spin=null;S.tourData=null;S.phase=0;S.mode=null;S.diff=null;
+  go('mode');
+};
+qs('#b-hist-r').onclick=()=>{renderHistory();go('stats');};
+qs('#b-share').onclick=()=>{
+  const T=S.tourData;const h=loadHistory()[0];
+  const icons={won:'🏆',fin:'🥈',semi:'🏅',grp:'💔'};
+  const txt=`CWC Draft ${icons[h?.oc]||'🎮'}\n${h?.title||''}\n🏆 Champion: ${T?.champion?.name||'?'}\n\nMy XI:\n${S.picks.filter(Boolean).map((p,i)=>`${i+1}. ${p.name} (${p.role}) — ${TEAMS[p.teamCode]?.name||p.teamCode} '${String(p.wcYear).slice(-2)}`).join('\n')}\n\n#CWCDraft`;
+  if(navigator.share) navigator.share({title:'CWC Draft',text:txt}).catch(()=>{});
+  else if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard!','ok'));
+};
+
+// Keyboard: Escape to close modals
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeSAP();}
+});
+
+/* ── BOOT ────────────────────────────────────────────────────────────── */
+init();
+</script></body></html>
